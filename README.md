@@ -1,39 +1,25 @@
 # ⬡ Hexon
 
-**The black browser for Mac.** Fast, private and quiet: no ads, no trackers, no white flashes.
+**A small, black, private browser.** It gets its own window and icon and doesn't replace your normal browser.
 
-**[Website](https://kingsgames1.github.io/hexon/) · [Download for Mac](https://github.com/kingsgames1/hexon/releases/latest/download/Hexon.zip)**
+## [⬇ Get Hexon for Chromebook](https://kingsgames1.github.io/hexon/)
 
-## Features
+1. Open the link above in Chrome.
+2. Click **Install Hexon** at the top of the page.
+3. Hexon appears in your launcher. Open it any time: it runs in its own black window, right next to Chrome.
 
-- **Black everywhere:** window, tabs, start page and loading screens.
-- **Hexon Shield:** 130,000+ ad and tracker rules from EasyList, EasyPrivacy and Peter Lowe's list, updated automatically.
-- **YouTube ad removal.**
-- **HTTPS-Only Mode:** with a warning before any insecure site.
-- **Private windows:** nothing saved after you close them.
-- **Clean links:** strips `utm_*`, `fbclid`, `gclid` and other tracking codes.
-- **Safety:** phishing and malware warnings, download confirmation, and camera/mic permission prompts.
-- **Private search:** Brave Search by default; DuckDuckGo, Startpage or Google available.
+If the button doesn't show an install window, click the **install icon** at the right end of Chrome's address bar, or open **⋮ menu → Cast, save and share → Install page as app**.
 
-## Install
+### What's inside
 
-1. Download [Hexon.zip](https://github.com/kingsgames1/hexon/releases/latest/download/Hexon.zip) and unzip it.
-2. Drag **Hexon** into **Applications**.
-3. The first time, **right-click → Open**. (Hexon isn't signed with a paid Apple certificate. If macOS blocks it, go to **System Settings → Privacy & Security → Open Anyway**.)
+- Search with Hexon, using private Brave Search by default (DuckDuckGo, Google and Bing in ⚙ settings).
+- Type any website to open it inside the Hexon window.
+- Shortcut tiles you can add and remove.
+- **Ctrl + N** opens another Hexon window.
+- Works offline for the start page.
 
-Requires macOS 13 or later.
+Websites open inside Hexon's window with a slim bar at the top. Close it to come back to the Hexon start page.
 
-## Build from source
+## Mac version
 
-You only need the Xcode command-line tools (`xcode-select --install`).
-
-```bash
-./build.sh
-open build/Hexon.app
-```
-
-The source is in `Sources/`:
-- `main.swift`: browser window, tabs and menus
-- `Privacy.swift`: the shield and its settings
-- `FilterLists.swift`: the ad-block lists
-- `HexonSearch.swift`: the optional Hexon Search page, which needs a Brave Search API key
+There's also a full native Mac browser, with ad blocking and more, in `Sources/`. See the [Mac page](https://kingsgames1.github.io/hexon/mac.html), or build it with `./build.sh`.

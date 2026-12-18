@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Hexon: the black browser for Mac</title>
+<meta name="description" content="Hexon is a fast, private, all-black web browser for macOS. It blocks ads and trackers, forces secure connections and removes YouTube ads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3Cpolygon points='50,14 81,32 81,68 50,86 19,68 19,32' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Cpolygon points='50,38 61,44 61,56 50,62 39,56 39,44' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root { --dim: #8a8a8a; --line: #1a1a1a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #000; color: #eaeaea; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 300; letter-spacing: .24em; font-size: 15px; }
+  .brand svg { width: 26px; height: 26px; }
+  nav .links { display: flex; gap: 26px; font-size: 14px; color: var(--dim); }
+  nav .links a { text-decoration: none; }
+  nav .links a:hover { color: #fff; }
+
+  .hero { text-align: center; padding: 90px 0 70px; }
+  .hero .mark { width: 92px; height: 92px; margin: 0 auto 34px; }
+  .hero h1 { font-weight: 200; font-size: clamp(52px, 10vw, 104px); letter-spacing: .2em; margin: 0 -.2em 0 0; }
+  .hero p { font-size: clamp(17px, 2.2vw, 21px); color: var(--dim); max-width: 580px; margin: 22px auto 40px; line-height: 1.55; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #000; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 30px; border-radius: 999px; transition: transform .15s; }
+  .cta:hover { transform: translateY(-1px); }
+  .cta svg { width: 18px; height: 18px; }
+  .sub { margin-top: 16px; font-size: 13px; color: #555; }
+  .sub a { color: #888; }
+
+  .window { margin: 40px auto 0; max-width: 940px; border: 1px solid #1c1c1c; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 40px 120px rgba(255,255,255,.04); text-align: left; }
+  .tabs { display: flex; align-items: center; gap: 8px; padding: 10px 14px; }
+  .lights { display: flex; gap: 7px; margin-right: 14px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #2a2a2a; display: block; }
+  .tab { font-size: 12px; padding: 6px 14px; border-radius: 8px; color: var(--dim); }
+  .tab.on { background: #151515; color: #eee; width: 170px; }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 6px 14px 12px; border-bottom: 1px solid var(--line); color: #777; font-size: 14px; }
+  .addr { flex: 1; display: flex; align-items: center; justify-content: space-between; background: #111; border-radius: 9px; padding: 8px 14px; font-size: 13px; color: #555; }
+  .screen { padding: 80px 20px 90px; text-align: center; }
+  .screen .logo { display: inline-flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .screen .logo svg { width: 40px; height: 40px; }
+  .screen .logo span { font-weight: 200; font-size: 40px; letter-spacing: .2em; }
+  .screen .box { max-width: 440px; margin: 0 auto; border: 1px solid #1e1e1e; background: #080808; border-radius: 999px; padding: 13px 22px; color: #4a4a4a; font-size: 15px; text-align: left; }
+
+  section { padding: 90px 0; border-top: 1px solid #0f0f0f; }
+  h2 { font-weight: 300; font-size: clamp(30px, 4.5vw, 44px); letter-spacing: -.01em; margin: 0 0 14px; }
+  .lead { color: var(--dim); font-size: 18px; max-width: 620px; line-height: 1.6; margin: 0 0 50px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #141414; border: 1px solid #141414; border-radius: 16px; overflow: hidden; }
+  .card { background: #000; padding: 30px 28px; }
+  .card .ic { width: 34px; height: 34px; border: 1px solid #262626; border-radius: 10px; display: grid; place-items: center; margin-bottom: 18px; }
+  .card .ic svg { width: 17px; height: 17px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+  .card p { margin: 0; color: var(--dim); font-size: 14.5px; line-height: 1.55; }
+
+  .stat { display: flex; flex-wrap: wrap; gap: 50px; margin-top: 10px; }
+  .stat div b { display: block; font-size: 44px; font-weight: 200; }
+  .stat div span { color: var(--dim); font-size: 14px; }
+
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 40px; }
+  .keys div { display: flex; justify-content: space-between; border-bottom: 1px solid #141414; padding: 12px 0; font-size: 15px; color: #bbb; }
+  kbd { font-family: inherit; color: #fff; background: #111; border: 1px solid #222; border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+
+  ol.steps { padding-left: 22px; color: #bbb; line-height: 1.8; font-size: 16px; max-width: 680px; }
+  ol.steps li { margin-bottom: 8px; }
+  .note { border: 1px solid #1c1c1c; border-radius: 12px; padding: 18px 22px; color: var(--dim); font-size: 14.5px; line-height: 1.6; max-width: 680px; margin-top: 26px; }
+  .note b { color: #ddd; }
+  code { background: #111; border: 1px solid #1e1e1e; border-radius: 6px; padding: 2px 7px; font-size: 13.5px; color: #ddd; }
+
+  footer { border-top: 1px solid #0f0f0f; padding: 40px 0 60px; color: #444; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  footer a { color: #666; text-decoration: none; }
+  footer a:hover { color: #aaa; }
+  @media (max-width: 640px) { nav .links { display: none; } .tab.on { width: auto; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="hex" viewBox="0 0 100 100">
+    <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="50,32 66,41 66,59 50,68 34,59 34,41" fill="#fff"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><svg><use href="#hex"/></svg>HEXON</a>
+    <div class="links">
+      <a href="#privacy">Privacy</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/kingsgames1/hexon">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <svg class="mark"><use href="#hex"/></svg>
+    <h1>HEXON</h1>
+    <p>The black browser for Mac. Fast, private and quiet: no ads, no trackers, no white flashes. Black by default.</p>
+    <a class="cta" href="https://github.com/kingsgames1/hexon/releases/latest/download/Hexon.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+      Download for Mac
+    </a>
+    <div class="sub">Free · macOS 13 or later · <a href="#install">How to install</a></div>
+
+    <div class="window" aria-hidden="true">
+      <div class="tabs"><div class="lights"><i></i><i></i><i></i></div><div class="tab on">New Tab</div><div class="tab">+</div></div>
+      <div class="bar">‹ &nbsp;› &nbsp;↻ &nbsp;⬡<div class="addr"><span>⌕&nbsp; Search with Hexon or type a URL</span><span>⛉</span></div></div>
+      <div class="screen">
+        <div class="logo"><svg><use href="#hex"/></svg><span>HEXON</span></div>
+        <div class="box">Search with Hexon</div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>Private by default.</h2>
+    <p class="lead">Hexon Shield is always on. It blocks ads and trackers before they load, so pages are cleaner and faster, and nobody follows you around the web.</p>
+    <div class="stat">
+      <div><b>130,000+</b><span>ad &amp; tracker rules</span></div>
+      <div><b>YouTube</b><span>ads removed</span></div>
+      <div><b>HTTPS</b><span>forced on every site</span></div>
+    </div>
+    <div style="height:50px"></div>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Ad &amp; tracker blocking</h3><p>Uses EasyList, EasyPrivacy and Peter Lowe's list, the same lists the best ad blockers use. They update automatically.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><h3>No YouTube ads</h3><p>Video ads, banner ads and sponsored slots are removed. Anything that slips through is skipped instantly.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>HTTPS-Only</h3><p>Every site is upgraded to a secure connection. If one can't be secure, Hexon warns you before you go in.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div><h3>Private windows</h3><p>Nothing is saved: no cookies, no history, no logins. Close the window and it's all gone.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></div><h3>Clean links</h3><p>Tracking codes like <code>utm_source</code> and <code>fbclid</code> are stripped from every link you open.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h3>Safe by design</h3><p>Phishing and malware warnings. Downloads always ask first, and camera or microphone access needs your OK.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything a browser should be.</h2>
+    <p class="lead">Built natively for macOS on WebKit, the engine Safari uses, so it's fast and light on battery.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="#fff"/></svg></div><h3>Black everywhere</h3><p>Window, tabs, start page and loading screens are all pure black. Easy on your eyes at night.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Private search</h3><p>Search with Hexon from the address bar. Brave Search is the default; DuckDuckGo, Startpage and Google are a click away.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v4"/></svg></div><h3>Tabs that stay out of the way</h3><p>Open, close and switch fast with the keyboard. Middle-click to close, ⌘-click to open in the background.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></div><h3>Downloads</h3><p>Files go straight to your Downloads folder, and macOS checks them before they open.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Keyboard shortcuts</h2>
+    <p class="lead">Everything you'd expect.</p>
+    <div class="keys">
+      <div>New tab <kbd>⌘ T</kbd></div>
+      <div>Close tab <kbd>⌘ W</kbd></div>
+      <div>Address bar <kbd>⌘ L</kbd></div>
+      <div>Reload <kbd>⌘ R</kbd></div>
+      <div>Back / forward <kbd>⌘ [ &nbsp;]</kbd></div>
+      <div>Switch tabs <kbd>⌃ Tab</kbd></div>
+      <div>Go to tab 1–9 <kbd>⌘ 1–9</kbd></div>
+      <div>New window <kbd>⌘ N</kbd></div>
+      <div>Private window <kbd>⇧ ⌘ N</kbd></div>
+      <div>Zoom <kbd>⌘ + &nbsp;−</kbd></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/kingsgames1/hexon/releases/latest/download/Hexon.zip">Download Hexon.zip</a> and open it.</li>
+      <li>Drag <b>Hexon</b> into your <b>Applications</b> folder.</li>
+      <li>The first time, <b>right-click Hexon → Open</b>, then click <b>Open</b>.</li>
+    </ol>
+    <div class="note">
+      <b>Why the extra step?</b> Hexon isn't signed with a paid Apple developer certificate, so macOS asks you to confirm the first time.
+      If it says Hexon "can't be opened", go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.
+    </div>
+    <div class="note">
+      <b>Build it yourself:</b> Hexon is open source. Clone the repo and run <code>./build.sh</code>. It only needs the Xcode command-line tools.
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>⬡ HEXON · Black by default.</span>
+    <span><a href="https://github.com/kingsgames1/hexon">Source on GitHub</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
